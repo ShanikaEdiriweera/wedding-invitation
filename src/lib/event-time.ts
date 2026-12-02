@@ -28,3 +28,25 @@ export function formatEventDate(eventDateTime: string, timeZone: string): string
     timeZone,
   }).format(new Date(eventDateTime))
 }
+
+export function isDatePastInTimeZone(date: string, timeZone: string, now = new Date()): boolean {
+  const [year, month, day] = date.split('-').map(Number)
+  if (!year || !month || !day) return false
+  const todayParts = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric', month: '2-digit', day: '2-digit', timeZone,
+  }).formatToParts(now)
+  const part = (type: string) => Number(todayParts.find((item) => item.type === type)?.value)
+  const today = part('year') * 10_000 + part('month') * 100 + part('day')
+  return today > year * 10_000 + month * 100 + day
+}
+
+export function formatRsvpDeadline(date: string): string {
+  const [year, month, day] = date.split('-').map(Number)
+  const value = new Date(Date.UTC(year, month - 1, day))
+  const ordinal = (number: number) => {
+    const remainder = number % 100
+    if (remainder >= 11 && remainder <= 13) return `${number}th`
+    return `${number}${number % 10 === 1 ? 'st' : number % 10 === 2 ? 'nd' : number % 10 === 3 ? 'rd' : 'th'}`
+  }
+  return `${ordinal(day)} of ${new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(value)}`
+}

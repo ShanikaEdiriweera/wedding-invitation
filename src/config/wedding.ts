@@ -3,6 +3,9 @@ import { toUrlSlug } from '../lib/url-slug'
 
 export { wedding }
 
+// Date-only RSVP deadline, interpreted in the wedding's local time zone.
+export const rsvpDeadline = '2026-12-01'
+
 export const invitationExperience = {
   music: {
     src: `${import.meta.env.BASE_URL}music/wedding-music.mp3`,
