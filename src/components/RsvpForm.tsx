@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { validateRsvpSubmission, RSVP_LIMITS } from '../lib/rsvp-validation'
 import type { PublicInvitation, RsvpRecord, RsvpService, RsvpSubmission } from '../types/rsvp'
 import { isFeatureEnabled } from '../config/featureFlags'
+import { RsvpDeadlineNote } from './RsvpDeadlineNote'
 
 type Attendance = '' | 'yes' | 'no'
 type FormValues = { attendance: Attendance; guests: string[]; dietaryRequirements: string; songRequest: string; message: string }
@@ -84,7 +85,7 @@ export function RsvpForm({ token, invitation, existing, service }: { token: stri
 
   return <form className="rsvp-form" onSubmit={handleSubmit} noValidate>
     <p className="rsvp-form__welcome">Dear {invitation.primaryGuestName}</p>
-    {existing ? <p className="rsvp-form__note">We have your reply. You can update it below.</p> : <p className="rsvp-form__note">Please RSVP by 1st of December</p>}
+    {existing ? <p className="rsvp-form__note">We have your reply. You can update it below.</p> : <RsvpDeadlineNote className="rsvp-form__note" />}
     <fieldset><legend>Will you be joining us?</legend>
       <label className="choice"><input type="radio" name="attendance" value="yes" checked={values.attendance === 'yes'} onChange={() => setValues((v) => ({ ...v, attendance: 'yes' }))} /> Joyfully accepts</label>
       <label className="choice"><input type="radio" name="attendance" value="no" checked={values.attendance === 'no'} onChange={() => setValues((v) => ({ ...v, attendance: 'no', guests: [] }))} /> Regretfully declines</label>
